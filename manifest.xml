@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="MailApp">
+
+  <Id>8b8b3c2b-1f90-4567-a19a-723a2f1a4f88</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Elder Consulting</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Set Reminder"/>
+  <Description DefaultValue="Quickly set a reminder to call or follow up."/>
+  <IconUrl DefaultValue="https://yourdomain.com/icons/reminder-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://yourdomain.com/icons/reminder-64.png"/>
+  <SupportUrl DefaultValue="https://elder-engineer.com/support"/>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+
+  <Resources>
+    <bt:Images>
+      <bt:Image id="icon16" DefaultValue="https://yourdomain.com/icons/reminder-16.png"/>
+      <bt:Image id="icon32" DefaultValue="https://yourdomain.com/icons/reminder-32.png"/>
+    </bt:Images>
+    <bt:Urls>
+      <bt:Url id="functionFile" DefaultValue="https://yourdomain.com/taskpane.html"/>
+    </bt:Urls>
+  </Resources>
+
+  <ExtensionPoint xsi:type="MessageReadCommandSurface">
+    <OfficeTab id="TabDefault">
+      <Group id="ReminderGroup" label="Reminders">
+        <Control xsi:type="Button" id="SetReminderButton">
+          <Label resid="buttonLabel"/>
+          <Supertip>
+            <Title resid="buttonTitle"/>
+            <Description resid="buttonDescription"/>
+          </Supertip>
+          <Icon>
+            <bt:Image size="16" resid="icon16"/>
+            <bt:Image size="32" resid="icon32"/>
+          </Icon>
+          <Action xsi:type="ShowTaskpane">
+            <SourceLocation resid="functionFile"/>
+          </Action>
+        </Control>
+      </Group>
+    </OfficeTab>
+  </ExtensionPoint>
+
+  <VersionOverrides Version="1.0">
+    <Hosts>
+      <Host Name="Mailbox">
+        <DesktopFormFactor>
+          <FunctionFile resid="functionFile"/>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+  </VersionOverrides>
+
+</OfficeApp>
